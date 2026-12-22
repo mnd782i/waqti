@@ -22,15 +22,15 @@ jobs:
           channel: 'stable'
       - run: flutter pub get
       - run: flutter test
-      - run: flutter build apk --debug
+      - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: waqti-android-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
       - name: Publish APK to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Waqti Android APK (Latest)
-          files: build/app/outputs/flutter-apk/app-debug.apk
+          files: build/app/outputs/flutter-apk/app-release.apk
           overwrite_files: true
